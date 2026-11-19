@@ -6,11 +6,13 @@ import java.util.Map;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public abstract class WebTestBase {
 
@@ -36,13 +38,16 @@ public abstract class WebTestBase {
         driver.manage().window().setSize(
                 new org.openqa.selenium.Dimension(1440, 900));
     }
-
-    @AfterEach
-    void closeBrowser() {
-        if (driver != null) {
-            driver.quit();
+@AfterEach
+void closeBrowser() {
+    if (driver != null) {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(2)).until(d -> false);
+        } catch (TimeoutException ignored) {
         }
+        driver.quit();
     }
+}
 
     private ChromeOptions chromeOptions(boolean headless) {
         ChromeOptions options = new ChromeOptions();
