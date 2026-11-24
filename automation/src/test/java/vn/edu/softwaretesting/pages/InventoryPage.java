@@ -31,6 +31,14 @@ public final class InventoryPage {
     private static final By INVENTORY_CONTAINER =
             By.id("inventory_container");
 
+    /**
+     * Thời gian dừng sau khi chọn sort (ms) để người xem kịp quan sát
+     * danh sách sản phẩm thay đổi. Ghi đè bằng -DsortPauseMillis=0 nếu
+     * không cần (ví dụ khi chạy trên CI).
+     */
+    private static final long SORT_PAUSE_MILLIS =
+            Long.getLong("sortPauseMillis", 3000L);
+
     // ===== CART =====
     private static final By CART_BADGE =
             By.cssSelector(".shopping_cart_badge");
@@ -77,6 +85,19 @@ public final class InventoryPage {
         // Đợi items re-render
         wait.until(ExpectedConditions.visibilityOfElementLocated(
                 INVENTORY_ITEMS));
+
+        // Dừng lại để người xem kịp quan sát danh sách sau khi sort
+        if (SORT_PAUSE_MILLIS > 0) {
+            sleepMillis(SORT_PAUSE_MILLIS);
+        }
+    }
+
+    private void sleepMillis(long millis) {
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     /**

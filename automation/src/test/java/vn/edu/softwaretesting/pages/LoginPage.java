@@ -16,6 +16,14 @@ public final class LoginPage {
     private static final By INVENTORY = By.id("inventory_container");
     private static final By ERROR = By.cssSelector("[data-test='error']");
 
+    /**
+     * Thời gian dừng sau khi đăng nhập (ms) để người xem kịp quan sát
+     * kết quả (thông báo lỗi hoặc trang inventory). Ghi đè bằng
+     * -DloginPauseMillis=0 nếu không cần (ví dụ khi chạy trên CI).
+     */
+    private static final long LOGIN_PAUSE_MILLIS =
+            Long.getLong("loginPauseMillis", 2000L);
+
     private final WebDriver driver;
     private final WebDriverWait wait;
     private final String baseUrl;
@@ -29,6 +37,9 @@ public final class LoginPage {
     public LoginPage open() {
         driver.get(baseUrl);
         wait.until(ExpectedConditions.visibilityOfElementLocated(USERNAME));
+
+        // Dừng lại để người xem kịp nhìn thấy trang đăng nhập
+        pause(LOGIN_PAUSE_MILLIS);
         return this;
     }
 
@@ -50,7 +61,21 @@ public final class LoginPage {
         String message = accepted
                 ? "Login accepted"
                 : driver.findElement(ERROR).getText();
+
+        // Dừng lại để người xem kịp nhìn thấy kết quả đăng nhập
+        pause(LOGIN_PAUSE_MILLIS);
         return new LoginResult(accepted, driver.getCurrentUrl(), message);
+    }
+
+    private void pause(long millis) {
+        if (millis <= 0) {
+            return;
+        }
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     public record LoginResult(boolean accepted, String currentUrl,

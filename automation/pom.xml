@@ -51,6 +51,8 @@
                         <baseUrl>${baseUrl}</baseUrl>
                         <browser>${browser}</browser>
                         <headless>${headless}</headless>
+                        <sortPauseMillis>${sortPauseMillis}</sortPauseMillis>
+                        <loginPauseMillis>${loginPauseMillis}</loginPauseMillis>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>
@@ -67,6 +69,8 @@
                 <baseUrl>https://www.saucedemo.com</baseUrl>
                 <browser>chrome</browser>
                 <headless>true</headless>
+                <sortPauseMillis>3000</sortPauseMillis>
+                <loginPauseMillis>2000</loginPauseMillis>
             </properties>
         </profile>
     </profiles>

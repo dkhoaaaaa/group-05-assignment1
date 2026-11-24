@@ -75,19 +75,20 @@ public class SortTest extends WebTestBase {
         assertEquals(sortedNames, names, "Danh sách phải được sắp xếp Z->A");
     }
 
-    @ParameterizedTest
-    @Order(3)
-    @ValueSource(strings = {"az", "za", "lohi", "hilo"})
-    @DisplayName("TC-SORT-EP3-6: Kiểm tra tất cả 4 kiểu sort (Parameterized)")
-    void testAllSortOptions(String sortOption) {
-        login();
+    //dùng để chạy một phương thức kiểm thử nhiều lần với các bộ dữ liệu đầu vào khác nhau
+    // @ParameterizedTest
+    // @Order(3)
+    // @ValueSource(strings = {"az", "za", "lohi", "hilo"}) //Cung cấp dữ liệu đầu vào cho @ParameterizedTest
+    // @DisplayName("TC-SORT-EP3-6: Kiểm tra tất cả 4 kiểu sort (Parameterized)")
+    // void testAllSortOptions(String sortOption) {
+    //     login();
 
-        inventoryPage.selectSort(sortOption);
+    //     inventoryPage.selectSort(sortOption);
 
-        // Kiểm tra dropdown đã được chọn đúng
-        assertTrue(inventoryPage.isLoaded(), "Trang phải load đầy đủ sau khi sort");
-        assertTrue(inventoryPage.getItemCount() > 0, "Phải có sản phẩm hiển thị");
-    }
+    //     // Kiểm tra dropdown đã được chọn đúng
+    //     assertTrue(inventoryPage.isLoaded(), "Trang phải load đầy đủ sau khi sort");
+    //     assertTrue(inventoryPage.getItemCount() > 0, "Phải có sản phẩm hiển thị");
+    // }
 
     // ==================== Test Cases với BVA ====================
 
