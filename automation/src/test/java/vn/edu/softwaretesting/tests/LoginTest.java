@@ -1,8 +1,5 @@
 package vn.edu.softwaretesting.tests;
 
-import java.time.Duration;
-
-import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
@@ -10,8 +7,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
-import org.openqa.selenium.TimeoutException;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 import vn.edu.softwaretesting.core.WebTestBase;
 import vn.edu.softwaretesting.pages.LoginPage;
@@ -48,13 +43,4 @@ class LoginTest extends WebTestBase {
                 () -> testCaseId + ": Không tìm thấy expected evidence '" + expectedEvidence
                         + "'. Thực tế: URL=" + actual.currentUrl() + ", Message=" + actual.message());
     }
-
-    @AfterEach
-        void pauseForObservation() {
-        try {
-                // Dừng 2 giây để quan sát màn hình trước khi lớp cha đóng trình duyệt
-                new WebDriverWait(driver, Duration.ofSeconds(2)).until(d -> false);
-        } catch (TimeoutException ignored) {
-        }
-        }
 }
