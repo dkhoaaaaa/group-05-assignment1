@@ -57,7 +57,10 @@ public class PerformanceTest extends WebTestBase {
                 Instant pageEnd = Instant.now();
 
                 Duration pageLoadDuration = Duration.between(pageStart, pageEnd);
+                //đổi từ mili s thành giầy
                 double loadTimeSeconds = pageLoadDuration.toMillis() / 1000.0;
+
+                // add vào mảng laod time
                 loadTimes.add(loadTimeSeconds);
 
                 System.out.printf(Locale.US, "Lần đo %d: %.3f giây%n", i, loadTimeSeconds);
@@ -73,8 +76,10 @@ public class PerformanceTest extends WebTestBase {
         // Tính trung vị (median)
         Collections.sort(loadTimes);
         double median;
+        // lấy sile của sp
         int size = loadTimes.size();
         if (size % 2 == 0) {
+            // công thức tính trung vị
             median = (loadTimes.get(size / 2 - 1) + loadTimes.get(size / 2)) / 2.0;
         } else {
             median = loadTimes.get(size / 2);
